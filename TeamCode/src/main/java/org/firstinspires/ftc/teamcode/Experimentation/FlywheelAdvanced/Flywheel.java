@@ -9,7 +9,9 @@ public class Flywheel {
 
     private DcMotorEx Flywheel;
 
-    private final double ticksPerRev = 28;
+    private final double ticksPerEncoderRev = 28;
+    private final double toothRatio = 36.0 / 40.0;
+    private final double ticksPerFlywheelRev = ticksPerEncoderRev * toothRatio;
 
     private double kS = 0.065, kV = 0.000116096, kP = 0.05;
 
@@ -17,8 +19,6 @@ public class Flywheel {
     public void init(HardwareMap hwMap) {
         Flywheel = hwMap.get(DcMotorEx.class, "flywheel");
         Flywheel.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-
-
     }
 
     public void setFlywheelPower(double power) {
@@ -30,7 +30,7 @@ public class Flywheel {
     }
 
     public double getRPM() {
-        return Math.abs(getTicksPerSec() / ticksPerRev * 60);
+        return Math.abs(getTicksPerSec() / ticksPerFlywheelRev * 60);
     }
 
 

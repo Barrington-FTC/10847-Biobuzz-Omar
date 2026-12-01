@@ -1,0 +1,26 @@
+import com.bylazar.configurables.annotations.Configurable;
+import com.bylazar.telemetry.PanelsTelemetry;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.Servo;
+@Configurable
+@TeleOp
+public class hoodTweak extends OpMode {
+    private Servo hood;
+    public static double hoodPos = 0.5;
+
+    @Override
+    public void init() {
+        hood = hardwareMap.get(Servo.class, "hood");
+        hood.setDirection(Servo.Direction.REVERSE);
+        hood.setPosition(0);
+    }
+
+    @Override
+    public void loop() {
+        hood.setPosition(hoodPos);
+        telemetry.addData("Hood Position: ", hood.getPosition());
+        telemetry.update();
+
+    }
+}

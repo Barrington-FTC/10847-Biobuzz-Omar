@@ -1,21 +1,19 @@
 package org.firstinspires.ftc.teamcode.Experimentation;
 
-import com.pedropathing.utils.Angle;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.Range;
 
-import org.firstinspires.ftc.robotcore.external.Const;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 
-public class Turret {
+public class Turretv1 {
     private DcMotorEx turret;
     private static final double ticksPerRev = 28;
-    private static final double gearRatio = 1;
+    private static final double gearRatio = (140.0 / 27.0) * (57.0 / 11.0);
 
-    private static final double ticksPerDegree = (ticksPerRev / 360.0) * gearRatio;
+    private static final double ticksPerDegree = (ticksPerRev * gearRatio) / 360;
 
     public static final double MIN_TURRET_ANGLE_DEG = -180.0;
     public static final double MAX_TURRET_ANGLE_DEG = 180.0;
