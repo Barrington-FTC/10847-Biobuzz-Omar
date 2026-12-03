@@ -7,12 +7,15 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Experimentation.FlywheelAdvanced.Shooterv2;
+import org.firstinspires.ftc.teamcode.Experimentation.Flywheelv2;
+import org.firstinspires.ftc.teamcode.Experimentation.Hood;
 import org.firstinspires.ftc.teamcode.Experimentation.Shoot;
 import org.firstinspires.ftc.teamcode.Experimentation.Turretv3;
 import org.firstinspires.ftc.teamcode.Experimentation.HiveCords;
 import org.firstinspires.ftc.teamcode.Experimentation.Intake;
 import org.firstinspires.ftc.teamcode.Experimentation.MecanumDrive;
 import org.firstinspires.ftc.teamcode.Experimentation.Transfer;
+import org.firstinspires.ftc.teamcode.Experimentation.VToRPM;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp
@@ -23,6 +26,8 @@ public class BlueTeleop extends OpMode {
     Turretv3 turret = new Turretv3();
     Shooterv2.ShooterAnswers shooterAnswers;
     Shoot shoot = new Shoot();
+    Hood hood = new Hood();
+    Flywheelv2 flywheelv2 = new Flywheelv2();
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
     public Pose cornerPose = p.of(8.6915 + 1.25 ,8.15221 + 1.25, 90);
@@ -38,6 +43,8 @@ public class BlueTeleop extends OpMode {
         shoot.init(hardwareMap);
         follower = Constants.create(hardwareMap);
         follower.setPose(cornerPose);
+        hood.init(hardwareMap);
+        flywheelv2.init(hardwareMap);
     }
 
     @Override
@@ -71,12 +78,11 @@ public class BlueTeleop extends OpMode {
         double yD = targetHive.yDistanceTo(follower.pose());
         double hD = Math.toDegrees(follower.pose().heading());
 
-        turret.rotate(xD, yD, hD);
-
-
+        //turret.rotate(xD, yD, hD);
+        hood.adjust(shooterAnswers.servoPos);
         /// Shoot
         shoot.shoot(gamepad1.right_bumper);
-
+        flywheelv2.setRPM(shooterAnswers.rpm);
 
 
 

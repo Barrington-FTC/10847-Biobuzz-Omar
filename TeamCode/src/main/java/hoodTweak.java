@@ -7,12 +7,12 @@ import com.qualcomm.robotcore.hardware.Servo;
 @TeleOp
 public class hoodTweak extends OpMode {
     private Servo hood;
-    public static double hoodPos = 0.5;
+    public static double hoodPos = 0.85;
 
     @Override
     public void init() {
         hood = hardwareMap.get(Servo.class, "hood");
-        hood.setDirection(Servo.Direction.REVERSE);
+        hood.setDirection(Servo.Direction.FORWARD);
         hood.setPosition(0);
     }
 
