@@ -26,7 +26,7 @@ public class Turretv1 {
 
         turret.setTargetPosition(0);
         turret.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-        turret.setPower(1.0);
+        turret.setPower(0.3);
     }
 
     public void rotate(double xDistance, double yDistance, double heading) {

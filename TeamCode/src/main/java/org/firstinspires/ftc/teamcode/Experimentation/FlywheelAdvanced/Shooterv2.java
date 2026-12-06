@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.Experimentation.HiveCords;
     public static final double MAX_HOOD_ANGLE = 45;
     public static final double MIN_ANGLE = 90 - MAX_HOOD_ANGLE;
     public static final double MAX_ANGLE =  90 - MIN_HOOD_ANGLE;
-    public static final double MIN_SERVO_POS =  0.85;
+    public static final double MIN_SERVO_POS =  0.89;
     public static final double MAX_SERVO_POS = 0.0;
 
 

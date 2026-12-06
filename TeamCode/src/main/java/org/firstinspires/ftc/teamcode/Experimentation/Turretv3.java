@@ -18,7 +18,7 @@ public class Turretv3 {
     private static final double ticksPerDegree = (ticksPerRev / 360.0) * gearRatio;
     private static final double MIN_TURRET_ANGLE= -180.0;
     private static final double MAX_TURRET_ANGLE = 180.0;
-    private static final double OFFSET = 0.89;
+    private static final double OFFSET = 0.1065;
 
 
     public void init(HardwareMap hwMap) {
