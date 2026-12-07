@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.bylazar.telemetry.PanelsTelemetry;
+import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -15,6 +17,7 @@ import org.firstinspires.ftc.teamcode.Experimentation.HiveCords;
 import org.firstinspires.ftc.teamcode.Experimentation.Intake;
 import org.firstinspires.ftc.teamcode.Experimentation.MecanumDrive;
 import org.firstinspires.ftc.teamcode.Experimentation.Transfer;
+import org.firstinspires.ftc.teamcode.Experimentation.Turretv4;
 import org.firstinspires.ftc.teamcode.Experimentation.VToRPM;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -23,7 +26,7 @@ public class BlueTeleop extends OpMode {
     Intake intake = new Intake();
     Transfer transfer = new Transfer();
     MecanumDrive drive = new MecanumDrive();
-    Turretv3 turret = new Turretv3();
+    Turretv4 turret = new Turretv4();
     Shooterv2.ShooterAnswers shooterAnswers;
     Shoot shoot = new Shoot();
     Hood hood = new Hood();
@@ -33,6 +36,7 @@ public class BlueTeleop extends OpMode {
     public Pose cornerPose = p.of(8.6915 + 1.25 ,8.15221 + 1.25, 90);
     private HiveCords targetHive = HiveCords.BLUE_AUDIENCE;
 
+    TelemetryManager panelsTelemetry;
 
     @Override
     public void init() {
@@ -45,6 +49,14 @@ public class BlueTeleop extends OpMode {
         follower.setPose(cornerPose);
         hood.init(hardwareMap);
         flywheelv2.init(hardwareMap);
+        turret.init(hardwareMap);
+
+        panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
+    }
+
+    @Override
+    public void start() {
+        turret.start();
     }
 
     @Override
@@ -78,7 +90,7 @@ public class BlueTeleop extends OpMode {
         double yD = targetHive.yDistanceTo(follower.pose());
         double hD = Math.toDegrees(follower.pose().heading());
 
-        turret.rotate(xD, yD, hD);
+        turret.rotate(xD, yD, hD, shooterAnswers.turretOffset);
         hood.adjust(shooterAnswers.servoPos);
         /// Shoot
         shoot.shoot(gamepad1.right_bumper);
@@ -91,7 +103,8 @@ public class BlueTeleop extends OpMode {
 
 
 
-
+        double turretLoopMs = turret.getLoopTimeMs();
+        panelsTelemetry.debug("Turret Loop (ms)", turretLoopMs);
         /// Telemetry
         telemetry.addData("target rpm", shooterAnswers.rpm);
         telemetry.addData("hood Angle", shooterAnswers.servoPos);

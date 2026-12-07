@@ -22,7 +22,7 @@ public class Flywheelv2 {
         flywheel.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
         flywheel.setDirection(DcMotorEx.Direction.REVERSE);
         flywheel.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.FLOAT);
-        voltageSensor = hwMap.voltageSensor.iterator().next();
+            voltageSensor = hwMap.voltageSensor.iterator().next();
     }
 
     public void setRPM(double targetRPM) {

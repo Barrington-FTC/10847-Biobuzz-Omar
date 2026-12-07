@@ -29,6 +29,9 @@ public class TurretTuner extends OpMode {
     private static final double OFFSET = 0.1065;
     public static double kP = 0, kS = 0.085, kD = 0;
     public static double targetAngle = 0;
+    private long lastTime = 0;
+    private double lastError = 0;
+    private TelemetryManager panelsTelemetry;
     @Override
     public void init() {
         // Initialization code for the turret hardware
@@ -43,27 +46,51 @@ public class TurretTuner extends OpMode {
         if (startAngle > 90) {
             startAngle -= 180;
         }
+        panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
     }
+
+    @Override
+    public void start() {
+        lastTime = System.nanoTime();
+    }
+
     @Override
     public void loop() {
         double currentPos = turret.getCurrentPosition();
-        double currentAngle = (currentPos / ticksPerDegree) + startAngle;
+        double currentAngle = ( currentPos / ticksPerDegree) + startAngle;
         double error = targetAngle - currentAngle;
+        double deltaError = error - lastError;
 
-        double ticksPerSec = turret.getVelocity();
-        double degsPerSec = ticksPerSec / ticksPerDegree;
-
+        long time = System.nanoTime();
+        double deltaTime = (time - lastTime) / 1e9;
+        double derivative = 0;
+        if (deltaTime > 0) {
+            derivative = deltaError / deltaTime;
+        }
         double P = kP * error;
-        double D = -kD * degsPerSec;
+        double D = kD * derivative;
 
         double S = Math.signum(error) * kS;
-        if (Math.abs(error) < 1.0) {
-            S = 0.0;
-        }
+
         double power = P + D + S;
+        if (Math.abs(error) < .9) {
+            power = 0;
+        }
         power = Range.clip(power, -1.0, 1.0);
         turret.setPower(power);
 
+        lastError = error;
+        lastTime = time;
+        panelsTelemetry.debug("Loop Time:" + deltaTime * 1000);
+
+        panelsTelemetry.debug("1. Target Angle"+ targetAngle);
+        panelsTelemetry.debug("2. Current Angle"+ currentAngle);
+        panelsTelemetry.debug("3. Error"+ error);
+        panelsTelemetry.debug("4. Power Output"+ power);
+        panelsTelemetry.debug("5. P Power"+ P);
+        panelsTelemetry.debug("6. D Power"+ D);
+
+        panelsTelemetry.update(telemetry);
     }
 
 
