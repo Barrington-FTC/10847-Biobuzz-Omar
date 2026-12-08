@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.Experimentation.HiveCords;
     public static final double targetAngle = -30.0;
     public static final double g = 386.09; // Could be a negative gemini says positive tho
     public static final double MIN_HOOD_ANGLE = 15;
-    public static final double MAX_HOOD_ANGLE = 45;
+    public static final double MAX_HOOD_ANGLE = 46.78;
     public static final double MIN_ANGLE = 90 - MAX_HOOD_ANGLE;
     public static final double MAX_ANGLE =  90 - MIN_HOOD_ANGLE;
     public static final double MIN_SERVO_POS =  0.89;
@@ -64,7 +64,8 @@ import org.firstinspires.ftc.teamcode.Experimentation.HiveCords;
 
         v = Math.sqrt((g * Math.pow(dNew, 2)) / (2 * Math.pow(Math.cos(Math.toRadians(a)), 2) * (dNew * Math.tan(Math.toRadians(a)) - h)));
 
-        double rpm = (8.75444 * v) + 187.16514;
+        //double rpm = (8.75444 * v) + 187.16514;
+        double rpm = (9.36 * v) + 15.2;
         double turretOffset = Math.toDegrees(Math.atan2(tangentialComponent, vXComp));
 
         double hoodAngle = 90 - a;

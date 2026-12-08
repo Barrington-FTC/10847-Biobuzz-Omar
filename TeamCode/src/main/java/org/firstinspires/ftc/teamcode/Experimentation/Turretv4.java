@@ -1,15 +1,15 @@
 package org.firstinspires.ftc.teamcode.Experimentation;
 
+import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
-import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-
+@Configurable
 public class Turretv4 {
     private DcMotorEx turret;
     private AnalogInput absoluteEncoder;
@@ -23,15 +23,19 @@ public class Turretv4 {
     private static final double MIN_TURRET_ANGLE= -180.0;
     private static final double MAX_TURRET_ANGLE = 180.0;
     private static final double OFFSET = 0.1065;
-    private static final double kP = 0.07, kS = 0.085, kD = 0.003;
-
+    ///TUNED IN TURRET TUNER
+    //private static final double kP = 0.07, kS = 0.085, kD = 0.003;
+    ///Working Numbers
+    //private static final double kP = 0.035, kS = 0.085, kD = 0.00;
+    public static double kP = 0.04, kS = 0.07, kD = 0.00;
     private static final double TUNED_VOLTAGE = 13.07;
     private double currentVoltage = TUNED_VOLTAGE;
     private long lastVoltageTime = 0;
     private double lastError = 0;
     private long lastTime = 0;
     public double deltaTime;
-
+    private static final double D_FILTER_ALPHA = 0.45; // 0.0 = heavy smoothing, 1.0 = no filtering
+    private double lastFilteredDerivative = 0;
     public void init(HardwareMap hwMap) {
         // Initialization code for the turret hardware
         turret = hwMap.get(DcMotorEx.class, "turret");
@@ -51,6 +55,7 @@ public class Turretv4 {
 
     public void start() {
         lastTime = System.nanoTime();
+        lastFilteredDerivative = 0;
     }
 
     public void rotate(double xDistance, double yDistance, double heading, double turretOffset) {
@@ -62,12 +67,16 @@ public class Turretv4 {
 
         long time = System.nanoTime();
         deltaTime = (time - lastTime) / 1e9;
-        double derivative = 0;
+        double rawDerivative = 0;
         if (deltaTime > 0) {
-            derivative = deltaError / deltaTime;
+            rawDerivative = deltaError / deltaTime;
         }
+        // Blend 65% new velocity with 35% previous smoothed velocity
+        double filteredDerivative = (D_FILTER_ALPHA * rawDerivative) + ((1.0 - D_FILTER_ALPHA) * lastFilteredDerivative);
+        lastFilteredDerivative = filteredDerivative;
+
         double P = kP * error;
-        double D = kD * derivative;
+        double D = kD * filteredDerivative;
 
         double S = Math.signum(error) * kS;
 
@@ -77,7 +86,7 @@ public class Turretv4 {
             lastVoltageTime = time;
         }
         power *= (TUNED_VOLTAGE / currentVoltage) ;
-        if (Math.abs(error) < .75) {
+        if (Math.abs(error) < 1) {
             power = 0;
         }
         power = Range.clip(power, -1.0, 1.0);

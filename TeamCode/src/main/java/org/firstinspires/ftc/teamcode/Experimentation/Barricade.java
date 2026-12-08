@@ -4,8 +4,8 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 public class Barricade {
-    private final double BARRICADE_DOWN = 0.5;
-    private final double BARRICADE_UP = 0.7;
+    private final double BARRICADE_DOWN = 0.0;
+    private final double BARRICADE_UP = 1.0;
     private Servo barricade;
     public void init(HardwareMap hwMap) {
         barricade = hwMap.get(Servo.class, "barricade");

@@ -7,6 +7,8 @@ import com.qualcomm.robotcore.util.Range;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+
 public class Flywheelv2 {
     private DcMotorEx flywheel;
     private VoltageSensor voltageSensor;
@@ -22,41 +24,41 @@ public class Flywheelv2 {
         flywheel.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
         flywheel.setDirection(DcMotorEx.Direction.REVERSE);
         flywheel.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.FLOAT);
-            voltageSensor = hwMap.voltageSensor.iterator().next();
+        voltageSensor = hwMap.voltageSensor.iterator().next();
     }
 
-    public void setRPM(double targetRPM) {
+    public void setRPM(double targetRPM, Telemetry telemetry) {
         if (targetRPM == 0) {
             flywheel.setPower(0);
             return;
         }
-        double currentRPM = getRPM();
-        double error = targetRPM - currentRPM;
+            double currentRPM = getRPM();
+            double error = targetRPM - currentRPM;
 
-        double power;
-        /// Bang Bang
-        if (error > bangBangError) {
-            power = 1.0;
+            double power;
+            /// Bang Bang
+            if (error > bangBangError) {
+                power = 1.0;
+            }
+            else {
+                /// PSV
+                double feedForward = (kV * targetRPM) + kS;
+                double feedBack = kP * error;
+
+
+                power = feedForward + feedBack;
+
+                double batteryVoltage = voltageSensor.getVoltage();
+                double voltageScale = TUNED_VOLTAGE / batteryVoltage;
+                power *= voltageScale;
+
+                power = Range.clip(power, 0.0, 1.0);
+            }
+
+
+            flywheel.setPower(power);
+            telemetry.addData("POWER", power);
         }
-        else {
-            /// PSV
-            double feedForward = (kV * targetRPM) + kS;
-            double feedBack = kP * error;
-
-
-            power = feedForward + feedBack;
-
-            double batteryVoltage = voltageSensor.getVoltage();
-            double voltageScale = TUNED_VOLTAGE / batteryVoltage;
-            power *= voltageScale;
-
-            power = Range.clip(power, 0.0, 1.0);
-        }
-
-
-        flywheel.setPower(power);
-
-    }
 
     public double getRPM() {
         double ticksPerSec = flywheel.getVelocity();
