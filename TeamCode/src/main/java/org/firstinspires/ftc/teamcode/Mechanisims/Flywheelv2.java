@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Mechanisims;
 
 
+import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.util.Range;
 
@@ -8,16 +9,16 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-
+@Configurable
 public class Flywheelv2 {
     private DcMotorEx flywheel;
     private VoltageSensor voltageSensor;
     private final double ticksPerEncoderRev = 28;
     private final double toothRatio = 36.0 / 40.0;
     private final double ticksPerFlywheelRev = ticksPerEncoderRev / toothRatio;
-    public static double bangBangError = 50;
-    private static final double TUNED_VOLTAGE = 14.0;
-    public static double kS = 0.065, kV = 0.000116096, kP = 0.05;
+    public static double bangBangError = 10;
+    private static final double TUNED_VOLTAGE = 13.4;
+    public static double kS = 0.066, kV = 0.000203, kP = 0.05;
 
     public void init(HardwareMap hwMap) {
         flywheel = hwMap.get(DcMotorEx.class, "flywheel");
@@ -27,7 +28,7 @@ public class Flywheelv2 {
         voltageSensor = hwMap.voltageSensor.iterator().next();
     }
 
-    public void setRPM(double targetRPM, Telemetry telemetry) {
+    public void setRPM(double targetRPM) {
         if (targetRPM == 0) {
             flywheel.setPower(0);
             return;
@@ -57,7 +58,6 @@ public class Flywheelv2 {
 
 
             flywheel.setPower(power);
-            telemetry.addData("POWER", power);
         }
 
     public double getRPM() {

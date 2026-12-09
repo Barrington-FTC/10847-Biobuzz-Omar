@@ -89,20 +89,14 @@ public class BlueTeleop extends OpMode {
         hood.adjust(shooterAnswers.servoPos);
         /// Shoot
         shoot.shoot(gamepad1.right_bumper);
-        flywheelv2.setRPM(shooterAnswers.rpm, telemetry);
+        flywheelv2.setRPM(shooterAnswers.rpm);
 
-
-
-
-
-
-
-
-        double turretLoopMs = turret.getLoopTimeMs();
-        panelsTelemetry.debug("Turret Loop (ms)", turretLoopMs);
-        /// Telemetry
-        telemetry.addData("target rpm", shooterAnswers.rpm);
-        telemetry.addData("hood Angle", shooterAnswers.servoPos);
-        telemetry.addData("Turret Offset", shooterAnswers.turretOffset);
+        panelsTelemetry.debug("Target RPM:" + shooterAnswers.rpm);
+        panelsTelemetry.debug("Current RPM: " + flywheelv2.getRPM());
+        panelsTelemetry.addLine("----------------------------------------");
+        panelsTelemetry.debug("X Distance: " + xD);
+        panelsTelemetry.debug("Y Distance: " + yD);
+        panelsTelemetry.debug("Heading: " + hD);
+        panelsTelemetry.update(telemetry);
     }
 }

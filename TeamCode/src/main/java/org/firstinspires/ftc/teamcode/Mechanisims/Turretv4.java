@@ -96,9 +96,6 @@ public class Turretv4 {
         lastTime = time;
 
     }
-    public double getLoopTimeMs() {
-        return deltaTime * 1000.0;
-    }
     private double calculateAngle(double xDistance, double yDistance, double heading, double turretOffset) {
         double targetAngle = Math.atan2(yDistance, xDistance);
         targetAngle = Math.toDegrees(targetAngle);

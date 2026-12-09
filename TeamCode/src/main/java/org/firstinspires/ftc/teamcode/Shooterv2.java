@@ -63,7 +63,8 @@ import com.qualcomm.robotcore.util.Range;
         v = Math.sqrt((g * Math.pow(dNew, 2)) / (2 * Math.pow(Math.cos(Math.toRadians(a)), 2) * (dNew * Math.tan(Math.toRadians(a)) - h)));
 
         //double rpm = (8.75444 * v) + 187.16514;
-        double rpm = (9.36 * v) + 15.2;
+        //double rpm = (9.36 * v) + 15.2;
+        double rpm = (60 * v) / (2.83465 * Math.PI);
         double turretOffset = Math.toDegrees(Math.atan2(tangentialComponent, vXComp));
 
         double hoodAngle = 90 - a;

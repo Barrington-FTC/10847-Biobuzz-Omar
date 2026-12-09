@@ -14,32 +14,19 @@ import org.firstinspires.ftc.teamcode.Mechanisims.Transfer;
 @TeleOp
 public class FlywheelTuner extends OpMode {
     Flywheelv2 flywheel = new Flywheelv2();
-    Transfer transfer = new Transfer();
     public static double targetRPM = 2200;
-    public static final double MIN_HOOD_ANGLE = 15;
-    public static final double MAX_HOOD_ANGLE = 46.78;
-    public static final double MIN_SERVO_POS =  0.89;
-    public static final double MAX_SERVO_POS = 0.0;
-    public static double hoodAngle = 15;
     private TelemetryManager panelsTelemetry;
-    Hood hood = new Hood();
     @Override
     public void init() {
         flywheel.init(hardwareMap);
-        transfer.init(hardwareMap);
-        hood.init(hardwareMap);
         panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
     }
 
     @Override
     public void loop() {
-        flywheel.setRPM(targetRPM, telemetry);
-        transfer.transfer(true);
-        double servoPos = (hoodAngle - MIN_HOOD_ANGLE) * ((MAX_SERVO_POS - MIN_SERVO_POS) / (MAX_HOOD_ANGLE - MIN_HOOD_ANGLE)) + MIN_SERVO_POS;
-        hood.adjust(servoPos);
+        flywheel.setRPM(targetRPM);
         panelsTelemetry.debug("CURRENT RPM:" + flywheel.getRPM());
         panelsTelemetry.debug("TARGET RPM:" + targetRPM);
-        panelsTelemetry.debug("Hood Angle" + hoodAngle);
         panelsTelemetry.update(telemetry);
     }
 }
