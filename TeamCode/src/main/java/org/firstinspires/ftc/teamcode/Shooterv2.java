@@ -1,10 +1,8 @@
-    package org.firstinspires.ftc.teamcode.Experimentation.FlywheelAdvanced;
+    package org.firstinspires.ftc.teamcode;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.util.Range;
-
-import org.firstinspires.ftc.teamcode.Experimentation.HiveCords;
 
     public class Shooterv2 {
     public static final double h = 59.504 - 9.6; // Double Check This

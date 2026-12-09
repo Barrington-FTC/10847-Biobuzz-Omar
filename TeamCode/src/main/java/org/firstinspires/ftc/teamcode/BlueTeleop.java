@@ -8,17 +8,13 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.Experimentation.FlywheelAdvanced.Shooterv2;
-import org.firstinspires.ftc.teamcode.Experimentation.Flywheelv2;
-import org.firstinspires.ftc.teamcode.Experimentation.Hood;
-import org.firstinspires.ftc.teamcode.Experimentation.Shoot;
-import org.firstinspires.ftc.teamcode.Experimentation.Turretv3;
-import org.firstinspires.ftc.teamcode.Experimentation.HiveCords;
-import org.firstinspires.ftc.teamcode.Experimentation.Intake;
-import org.firstinspires.ftc.teamcode.Experimentation.MecanumDrive;
-import org.firstinspires.ftc.teamcode.Experimentation.Transfer;
-import org.firstinspires.ftc.teamcode.Experimentation.Turretv4;
-import org.firstinspires.ftc.teamcode.Experimentation.VToRPM;
+import org.firstinspires.ftc.teamcode.Mechanisims.Flywheelv2;
+import org.firstinspires.ftc.teamcode.Mechanisims.Hood;
+import org.firstinspires.ftc.teamcode.Subsystems.Shoot;
+import org.firstinspires.ftc.teamcode.Mechanisims.Intake;
+import org.firstinspires.ftc.teamcode.Mechanisims.MecanumDrive;
+import org.firstinspires.ftc.teamcode.Mechanisims.Transfer;
+import org.firstinspires.ftc.teamcode.Mechanisims.Turretv4;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp

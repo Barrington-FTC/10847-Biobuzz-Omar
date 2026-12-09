@@ -1,8 +1,9 @@
-package org.firstinspires.ftc.teamcode.Experimentation;
+package org.firstinspires.ftc.teamcode.Subsystems;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.teamcode.Experimentation.FlywheelAdvanced.Shooterv2;
+import org.firstinspires.ftc.teamcode.Mechanisims.Barricade;
+import org.firstinspires.ftc.teamcode.Mechanisims.Transfer;
 
 public class Shoot {
     Barricade barricade = new Barricade();

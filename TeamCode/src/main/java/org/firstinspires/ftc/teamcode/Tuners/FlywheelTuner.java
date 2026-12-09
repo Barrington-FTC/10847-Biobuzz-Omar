@@ -1,5 +1,4 @@
-package org.firstinspires.ftc.teamcode.Experimentation;
-import android.telecom.TelecomManager;
+package org.firstinspires.ftc.teamcode.Tuners;
 
 import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.telemetry.PanelsTelemetry;
@@ -7,7 +6,10 @@ import com.bylazar.telemetry.TelemetryManager;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import com.bylazar.*;
+import org.firstinspires.ftc.teamcode.Mechanisims.Flywheelv2;
+import org.firstinspires.ftc.teamcode.Mechanisims.Hood;
+import org.firstinspires.ftc.teamcode.Mechanisims.Transfer;
+
 @Configurable
 @TeleOp
 public class FlywheelTuner extends OpMode {
