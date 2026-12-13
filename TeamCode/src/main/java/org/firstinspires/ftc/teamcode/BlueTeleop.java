@@ -5,8 +5,10 @@ import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
+import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Mechanisims.Flywheelv2;
 import org.firstinspires.ftc.teamcode.Mechanisims.Hood;
@@ -16,6 +18,8 @@ import org.firstinspires.ftc.teamcode.Mechanisims.MecanumDrive;
 import org.firstinspires.ftc.teamcode.Mechanisims.Transfer;
 import org.firstinspires.ftc.teamcode.Mechanisims.Turretv4;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+
+import java.util.List;
 
 @TeleOp
 public class BlueTeleop extends OpMode {
@@ -31,11 +35,17 @@ public class BlueTeleop extends OpMode {
     private final PoseFactory p = PoseFactory.degrees();
     public Pose cornerPose = p.of(8.6915 + 1.25 ,8.15221 + 1.25, 90);
     private HiveCords targetHive = HiveCords.BLUE_AUDIENCE;
-
+    private List<LynxModule> allHubs;
     TelemetryManager panelsTelemetry;
-
+    private ElapsedTime elapsedTime;
+    private int loopCount = 0;
     @Override
     public void init() {
+        allHubs = hardwareMap.getAll(LynxModule.class);
+        for (LynxModule hub : allHubs) {
+            hub.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
+        }
+
         intake.init(hardwareMap);
         drive.init(hardwareMap);
         transfer.init(hardwareMap);
@@ -46,16 +56,22 @@ public class BlueTeleop extends OpMode {
         hood.init(hardwareMap);
         flywheelv2.init(hardwareMap);
 
+        elapsedTime = new ElapsedTime();
         panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
     }
 
     @Override
     public void start() {
         turret.start();
+        elapsedTime.reset();
     }
 
     @Override
     public void loop() {
+        for (LynxModule hub : allHubs) {
+            hub.clearBulkCache();
+        }
+
         /// Update all Localization
         follower.update();
 
@@ -91,6 +107,11 @@ public class BlueTeleop extends OpMode {
         shoot.shoot(gamepad1.right_bumper);
         flywheelv2.setRPM(shooterAnswers.rpm);
 
+        loopCount++;
+        double overallAvgMs = elapsedTime.milliseconds() / loopCount;
+
+        panelsTelemetry.debug("Average Loop Time ms: " + overallAvgMs);
+        panelsTelemetry.addLine("----------------------------------------");
         panelsTelemetry.debug("Target RPM:" + shooterAnswers.rpm);
         panelsTelemetry.debug("Current RPM: " + flywheelv2.getRPM());
         panelsTelemetry.addLine("----------------------------------------");

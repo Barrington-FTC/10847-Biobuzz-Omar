@@ -1,9 +1,10 @@
     package org.firstinspires.ftc.teamcode;
 
+import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.util.Range;
-
+@Configurable
     public class Shooterv2 {
     public static final double h = 59.504 - 9.6; // Double Check This
     public static final double targetAngle = -30.0;
@@ -14,7 +15,7 @@ import com.qualcomm.robotcore.util.Range;
     public static final double MAX_ANGLE =  90 - MIN_HOOD_ANGLE;
     public static final double MIN_SERVO_POS =  0.89;
     public static final double MAX_SERVO_POS = 0.0;
-
+    public static double k = 1.0,  b = 0.0;
 
     public static class ShooterAnswers {
         public double rpm;
@@ -64,7 +65,9 @@ import com.qualcomm.robotcore.util.Range;
 
         //double rpm = (8.75444 * v) + 187.16514;
         //double rpm = (9.36 * v) + 15.2;
-        double rpm = (60 * v) / (2.83465 * Math.PI);
+        double rpm = (60 * v) / ((72.0 / 25.4) * Math.PI);
+        rpm *= k;
+        rpm += b;
         double turretOffset = Math.toDegrees(Math.atan2(tangentialComponent, vXComp));
 
         double hoodAngle = 90 - a;
