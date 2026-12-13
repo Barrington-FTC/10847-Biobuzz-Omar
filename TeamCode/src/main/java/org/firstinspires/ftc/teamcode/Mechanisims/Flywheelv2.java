@@ -7,6 +7,8 @@ import com.qualcomm.robotcore.util.Range;
 
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
+import dev.frozenmilk.dairy.cachinghardware.CachingServo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 @Configurable
@@ -21,7 +23,7 @@ public class Flywheelv2 {
     public static double kS = 0.066, kV = 0.000203, kP = 0.05;
 
     public void init(HardwareMap hwMap) {
-        flywheel = hwMap.get(DcMotorEx.class, "flywheel");
+        flywheel = new CachingDcMotorEx(hwMap.get(DcMotorEx.class, "flywheel"), 0.01);
         flywheel.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
         flywheel.setDirection(DcMotorEx.Direction.REVERSE);
         flywheel.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.FLOAT);

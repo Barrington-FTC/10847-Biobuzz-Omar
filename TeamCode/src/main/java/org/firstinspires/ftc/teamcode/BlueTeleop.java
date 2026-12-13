@@ -34,6 +34,7 @@ public class BlueTeleop extends OpMode {
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
     public Pose cornerPose = p.of(8.6915 + 1.25 ,8.15221 + 1.25, 90);
+    public Pose otherPose = p.of(144-(8.6915 + 1.25), 144 - (8.15221 + 1.25), 90);
     private HiveCords targetHive = HiveCords.BLUE_AUDIENCE;
     private List<LynxModule> allHubs;
     TelemetryManager panelsTelemetry;
@@ -52,7 +53,7 @@ public class BlueTeleop extends OpMode {
         turret.init(hardwareMap);
         shoot.init(hardwareMap);
         follower = Constants.create(hardwareMap);
-        follower.setPose(cornerPose);
+        follower.setPose(otherPose);
         hood.init(hardwareMap);
         flywheelv2.init(hardwareMap);
 
@@ -101,10 +102,10 @@ public class BlueTeleop extends OpMode {
         double yD = targetHive.yDistanceTo(follower.pose());
         double hD = Math.toDegrees(follower.pose().heading());
 
-        //turret.rotate(xD, yD, hD, shooterAnswers.turretOffset);
+        turret.rotate(xD, yD, hD, shooterAnswers.turretOffset);
         hood.adjust(shooterAnswers.servoPos);
         /// Shoot
-        shoot.shoot(gamepad1.right_bumper);
+        shoot.shoot(true);
         flywheelv2.setRPM(shooterAnswers.rpm);
 
         loopCount++;

@@ -9,6 +9,9 @@ import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+
+import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
+
 @Configurable
 public class Turretv4 {
     private DcMotorEx turret;
@@ -22,7 +25,7 @@ public class Turretv4 {
     private static final double ticksPerDegree = (ticksPerRev / 360.0) * gearRatio;
     private static final double MIN_TURRET_ANGLE= -180.0;
     private static final double MAX_TURRET_ANGLE = 180.0;
-    private static final double OFFSET = 0.1065;
+    private static final double OFFSET = 3.225;
     ///TUNED IN TURRET TUNER
     //private static final double kP = 0.07, kS = 0.085, kD = 0.003;
     ///Working Numbers
@@ -38,7 +41,7 @@ public class Turretv4 {
     private double lastFilteredDerivative = 0;
     public void init(HardwareMap hwMap) {
         // Initialization code for the turret hardware
-        turret = hwMap.get(DcMotorEx.class, "turret");
+        turret = new CachingDcMotorEx(hwMap.get(DcMotorEx.class, "turret"), 0.01);
         absoluteEncoder = hwMap.get(AnalogInput.class, "absolute_encoder");
 
         turret.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);

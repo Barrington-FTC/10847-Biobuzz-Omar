@@ -15,7 +15,7 @@ import com.qualcomm.robotcore.util.Range;
     public static final double MAX_ANGLE =  90 - MIN_HOOD_ANGLE;
     public static final double MIN_SERVO_POS =  0.89;
     public static final double MAX_SERVO_POS = 0.0;
-    public static double k = 1.0,  b = 0.0;
+    public static double k = 1.1,  b = 0.0;
 
     public static class ShooterAnswers {
         public double rpm;

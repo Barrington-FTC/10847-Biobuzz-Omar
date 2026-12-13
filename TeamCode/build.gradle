@@ -1,3 +1,4 @@
+// TeamCode/build.gradle
 buildscript {
     repositories {
         mavenCentral()
@@ -14,7 +15,6 @@ configurations.all {
         force 'androidx.appcompat:appcompat:1.7.0'
     }
 }
-
 
 apply plugin: 'com.android.application'
 apply from: '../build.common.gradle'
@@ -43,4 +43,5 @@ dependencies {
 
     implementation 'dev.frozenmilk.sinister:Sloth:0.3.2'
     implementation 'com.bylazar:fullpanels:1.0.20'
+    implementation("dev.frozenmilk.dairy:CachingHardware:1.0.0")
 }

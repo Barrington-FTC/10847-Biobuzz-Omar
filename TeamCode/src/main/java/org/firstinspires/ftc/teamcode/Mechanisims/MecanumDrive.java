@@ -1,15 +1,18 @@
 package org.firstinspires.ftc.teamcode.Mechanisims;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+
+import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
 
 public class  MecanumDrive {
     private DcMotor frontLeftMotor, backLeftMotor, frontRightMotor, backRightMotor;
     public void init (HardwareMap hwMap) {
-        frontLeftMotor = hwMap.get(DcMotor.class, "fl");
-        backLeftMotor = hwMap.get(DcMotor.class, "bl");
-        frontRightMotor = hwMap.get(DcMotor.class, "fr");
-        backRightMotor = hwMap.get(DcMotor.class, "br");
+        frontLeftMotor = new CachingDcMotorEx(hwMap.get(DcMotorEx.class, "fl"), 0.01);
+        backLeftMotor = new CachingDcMotorEx(hwMap.get(DcMotorEx.class, "bl"), 0.01);
+        frontRightMotor = new CachingDcMotorEx( hwMap.get(DcMotorEx.class, "fr"), 0.01);
+        backRightMotor = new CachingDcMotorEx(hwMap.get(DcMotorEx.class, "br"), 0.01);
 
         frontLeftMotor.setDirection(DcMotor.Direction.REVERSE);
         backLeftMotor.setDirection(DcMotor.Direction.REVERSE);

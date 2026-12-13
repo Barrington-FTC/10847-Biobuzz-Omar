@@ -3,10 +3,12 @@ package org.firstinspires.ftc.teamcode.Mechanisims;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
+
 public class Transfer {
     private DcMotorEx transfer;
     public void init(HardwareMap hwMap) {
-        transfer = hwMap.get(DcMotorEx.class, "transfer");
+        transfer = new CachingDcMotorEx(hwMap.get(DcMotorEx.class, "transfer"), 0.01);
 
         transfer.setDirection(DcMotorEx.Direction.FORWARD);
         transfer.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
