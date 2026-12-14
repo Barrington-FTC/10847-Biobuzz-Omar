@@ -67,4 +67,12 @@ public class Flywheelv2 {
         return Math.abs((ticksPerSec * 60) / ticksPerFlywheelRev);
     }
 
+    public boolean flywheelReady(double targetRPM) {
+        double currentRPM = getRPM();
+        if (Math.abs(targetRPM - currentRPM) < 30) {
+            return true;
+        }
+        return false;
+    }
+
 }

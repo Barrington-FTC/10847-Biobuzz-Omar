@@ -102,10 +102,10 @@ public class BlueTeleop extends OpMode {
         double yD = targetHive.yDistanceTo(follower.pose());
         double hD = Math.toDegrees(follower.pose().heading());
 
-        turret.rotate(xD, yD, hD, shooterAnswers.turretOffset);
+        //turret.rotate(xD, yD, hD, shooterAnswers.turretOffset);
         hood.adjust(shooterAnswers.servoPos);
         /// Shoot
-        shoot.shoot(true);
+        shoot.shoot(true, shooterAnswers.rpm);
         flywheelv2.setRPM(shooterAnswers.rpm);
 
         loopCount++;

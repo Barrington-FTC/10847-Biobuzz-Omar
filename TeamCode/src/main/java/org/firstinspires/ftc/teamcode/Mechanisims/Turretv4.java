@@ -25,7 +25,7 @@ public class Turretv4 {
     private static final double ticksPerDegree = (ticksPerRev / 360.0) * gearRatio;
     private static final double MIN_TURRET_ANGLE= -180.0;
     private static final double MAX_TURRET_ANGLE = 180.0;
-    private static final double OFFSET = 3.225;
+    private static final double OFFSET = 0.108;
     ///TUNED IN TURRET TUNER
     //private static final double kP = 0.07, kS = 0.085, kD = 0.003;
     ///Working Numbers
@@ -37,7 +37,7 @@ public class Turretv4 {
     private double lastError = 0;
     private long lastTime = 0;
     public double deltaTime;
-    private static final double D_FILTER_ALPHA = 0.45; // 0.0 = heavy smoothing, 1.0 = no filtering
+    private static final double D_FILTER_ALPHA = 0; // 0.0 = heavy smoothing, 1.0 = no filtering
     private double lastFilteredDerivative = 0;
     public void init(HardwareMap hwMap) {
         // Initialization code for the turret hardware
